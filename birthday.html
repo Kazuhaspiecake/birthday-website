@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Yelena</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fdf8ff;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      padding: 40px 10px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      background: #fffdfb;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    /* ---------- TOP SECTION: CALENDAR COLLAGE ---------- */
+
+    .top-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 40px;
+      background-image:
+        linear-gradient(#dcdcdc 1px, transparent 1px),
+        linear-gradient(90deg, #dcdcdc 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-color: #faf7ff;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 8px solid #f3e0ff;
+    }
+
+    .spiral {
+      width: 90%;
+      max-width: 520px;
+      background: #fff9f3;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      position: relative;
+      padding: 28px 26px 30px 26px;
+      transform: rotate(-3deg);
+    }
+
+    .spiral::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: -26px;
+      height: 26px;
+      background-image: radial-gradient(circle at 10px 13px, #111 4px, transparent 4px);
+      background-size: 30px 26px;
+      background-repeat: repeat-x;
+    }
+
+    .month-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .month-title {
+      font-family: "Pacifico", cursive;
+      font-size: 40px;
+      color: #ff4f8f;
+      text-shadow: 0 2px 0 #ffd4e4;
+    }
+
+    .month-sub {
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4a5fd0;
+    }
+
+    .month-stars {
+      margin-left: auto;
+      display: flex;
+      gap: 4px;
+      font-size: 14px;
+      color: #4a5fd0;
+    }
+
+    .badge-2025 {
+      position: absolute;
+      right: 22px;
+      top: 40px;
+      background: #ff2c55;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      border-radius: 50%;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(255, 44, 85, 0.45);
+    }
+
+    .calendar {
+      margin-top: 16px;
+      border: 2px solid #111;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .calendar-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: #f3f1ff;
+      font-weight: 600;
+      text-align: center;
+      font-size: 13px;
+      text-transform: uppercase;
+      padding: 6px 0;
+      letter-spacing: 0.08em;
+    }
+
+    .calendar-header div {
+      border-right: 1px solid #e0def7;
+    }
+
+    .calendar-header div:last-child {
+      border-right: none;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: #ffffff;
+      font-size: 14px;
+    }
+
+    .day {
+      height: 58px;
+      border-right: 1px solid #f0f0f0;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      position: relative;
+    }
+
+    .day:nth-child(7n) {
+      border-right: none;
+    }
+
+    .day span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .day.empty {
+      background: #fafafa;
+    }
+
+    .day-birthday {
+      color: #ff2c55;
+      font-weight: 700;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-birthday::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #ff2c55;
+      background: rgba(255, 216, 231, 0.45);
+      z-index: 1;
+    }
+
+    .day-birthday span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .oh-banner {
+      position: absolute;
+      left: 50%;
+      bottom: -36px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #ff76b2, #ffc36b);
+      padding: 3px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .oh-inner {
+      background: #fffef8;
+      padding: 10px 26px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ff4f8f;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .oh-inner span.small {
+      font-size: 12px;
+      font-weight: 400;
+      color: #888;
+      margin-left: 6px;
+    }
+
+    /* Right side photo + labels */
+    .right-side {
+      position: relative;
+      width: 280px;
+      max-width: 90vw;
+    }
+
+    .friend-photo {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+      background: #ddd;
+      height: 0;
+      padding-bottom: 120%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url("https://i.pinimg.com/736x/b3/54/ce/b354ce5f9b8e73478a60a398a3b3854b.jpg");
+    }
+
+    .label-strip {
+      position: absolute;
+      top: -40px;
+      right: -10px;
+      display: flex;
+      gap: 6px;
+      font-size: 13px;
+      text-transform: lowercase;
+    }
+
+    .label {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #ffe9f4;
+      border: 1px solid #e3bfd8;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.09);
+      font-weight: 500;
+    }
+
+    .label:last-child {
+      background: #fff4cf;
+    }
+
+    .emoji-tag {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #d9d9d9;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .name-tag {
+      position: absolute;
+      right: -12px;
+      bottom: 14px;
+      background: #222;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ---------- BOTTOM SECTION: SCRAPBOOK BACKGROUND ---------- */
+
+    .scrapbook {
+      position: relative;
+      padding: 70px 40px 60px;
+      background: linear-gradient(135deg, #ffcee4, #ff9fb6, #ffcfde);
+      overflow: hidden;
+    }
+
+    .scrap-layer {
+      position: absolute;
+      border-radius: 40px;
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.18));
+    }
+
+    .layer-1 {
+      background: #ffeaf5;
+      width: 70%;
+      height: 70%;
+      top: 10%;
+      left: -10%;
+      transform: rotate(-6deg);
+    }
+
+    .layer-2 {
+      background: #ffd3e3;
+      width: 72%;
+      height: 68%;
+      top: 18%;
+      left: 6%;
+      transform: rotate(-3deg);
+    }
+
+    .layer-3 {
+      background: #fff7fb;
+      width: 68%;
+      height: 82%;
+      top: 8%;
+      left: 16%;
+      transform: rotate(2deg);
+    }
+
+    .scrap-content {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 26px;
+      z-index: 2;
+    }
+
+    .big-portrait {
+      position: relative;
+      background: #fbe0f0;
+      padding: 20px;
+      border-radius: 40px;
+      transform: rotate(-3deg);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+    }
+
+    .big-portrait-inner {
+      border-radius: 34px;
+      background: repeating-linear-gradient(
+        0deg,
+        #fdfdfd,
+        #fdfdfd 10px,
+        #ffe8f1 10px,
+        #ffe8f1 11px
+      );
+      padding: 26px;
+      text-align: center;
+    }
+
+    .big-portrait h1 {
+      font-size: 34px;
+      color: #e51f64;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .big-portrait h2 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #f26e9b;
+      margin-bottom: 14px;
+    }
+
+    .big-portrait p {
+      font-size: 14px;
+      color: #555;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* MUSIC PLAYER */
+
+    .music-player {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .cd-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #ff2e68;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    .cd-art {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #fff 0, #fff 14px, transparent 14px),
+        radial-gradient(circle at 30% 30%, #ffffff, #ffd3ea);
+      border: 3px solid #f0679c;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+      animation: cd-spin 6s linear infinite paused;
+      background-size: cover !important;
+      background-position: center !important;
+      background-image: url('https://i.pinimg.com/736x/01/5d/79/015d791f4a5c463f97da8ca75f1598d0.jpg');
+      opacity: 1 !important;
+    }
+
+    .cd-art::after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .play-button {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      background: #ff5aa2;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .play-icon {
+      font-size: 15px;
+      margin-right: 4px;
+    }
+
+    .progress-track {
+      position: relative;
+      width: 80px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.4);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: #ffffff;
+      border-radius: inherit;
+      transition: width 0.3s ease;
+    }
+
+    .time-label {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    @keyframes cd-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .big-heart {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 80px;
+      background: #ff5a9c;
+      border-radius: 80px 80px 0 0;
+    }
+
+    .big-heart::after,
+    .big-heart::before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 80px;
+      background: #ff5a9c;
+      border-radius: 80px 80px 0 0;
+      top: 0;
+    }
+
+    .big-heart::before {
+      transform: rotate(-45deg);
+      left: -40px;
+    }
+
+    .big-heart::after {
+      transform: rotate(45deg);
+      right: -40px;
+    }
+
+    .notes-column {
+      position: relative;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .note-card {
+      background: #fffaf7;
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 2px solid #ffbcd7;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
+      transform: rotate(-2deg);
+      max-width: 260px;
+    }
+
+    .note-card:nth-child(2) {
+      transform: rotate(3deg);
+      margin-left: 26px;
+    }
+
+    .note-card:nth-child(3) {
+      transform: rotate(-1deg);
+      margin-left: 10px;
+    }
+
+    .note-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ff2e68;
+      margin-bottom: 4px;
+    }
+
+    .note-body {
+      font-size: 12px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .mini-photos {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-photo {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      background: #ddd;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      opacity: 1 !important;
+    }
+
+    .ball {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffedf5, #f2437a);
+      border: 4px solid rgba(255, 255, 255, 0.7);
+      bottom: -40px;
+      right: -20px;
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .ball::before,
+    .ball::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      border-left-color: transparent;
+      border-right-color: transparent;
+      transform: rotate(25deg);
+    }
+
+    .ball::after {
+      inset: 26px;
+      transform: rotate(-30deg);
+    }
+
+    .music-notes {
+      position: absolute;
+      top: 16px;
+      right: 50px;
+      font-size: 20px;
+      color: #fffbff;
+      text-shadow: 0 6px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .music-notes span {
+      display: block;
+    }
+
+    .footer-msg {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 15px;
+      color: #6c1f3b;
+      font-weight: 500;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.72);
+    }
+
+    @media (max-width: 900px) {
+      .top-wrap {
+        padding: 30px 20px 50px;
+      }
+      .badge-2025 {
+        top: 50px;
+      }
+      .scrap-content {
+        grid-template-columns: 1fr;
+      }
+      .big-portrait {
+        margin-bottom: 30px;
+        transform: rotate(-1deg);
+      }
+      .notes-column {
+        grid-auto-flow: row;
+      }
+      .ball {
+        right: 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .spiral {
+        transform: none;
+      }
+      .oh-banner {
+        bottom: -32px;
+      }
+      .top-wrap {
+        gap: 40px;
+      }
+      .scrapbook {
+        padding: 60px 18px 50px;
+      }
+      .music-player {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="top-wrap">
+      <div class="spiral">
+        <div class="month-row">
+          <div class="month-title">November</div>
+          <div class="month-sub">2025</div>
+          <div class="month-stars">★ ★ ★ ★ ★</div>
+        </div>
+
+        <div class="badge-2025">Nov<br>2025</div>
+
+        <div class="calendar">
+          <div class="calendar-header">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+            <div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="calendar-grid">
+            <div class="day empty"></div><div class="day empty"></div>
+            <div class="day empty"></div><div class="day empty"></div>
+            <div class="day empty"></div><div class="day"><span>1</span></div>
+            <div class="day"><span>2</span></div>
+
+            <div class="day"><span>3</span></div><div class="day"><span>4</span></div>
+            <div class="day"><span>5</span></div><div class="day"><span>6</span></div>
+            <div class="day"><span>7</span></div><div class="day"><span>8</span></div>
+            <div class="day"><span>9</span></div>
+
+            <div class="day"><span>10</span></div><div class="day"><span>11</span></div>
+            <div class="day"><span>12</span></div><div class="day"><span>13</span></div>
+            <div class="day"><span>14</span></div><div class="day"><span>15</span></div>
+            <div class="day"><span>16</span></div>
+
+            <div class="day"><span>17</span></div><div class="day"><span>18</span></div>
+            <div class="day"><span>19</span></div><div class="day"><span>20</span></div>
+            <div class="day"><span>21</span></div><div class="day"><span>22</span></div>
+            <div class="day"><span>23</span></div>
+
+            <div class="day"><span>24</span></div><div class="day"><span>25</span></div>
+            <div class="day"><span>26</span></div><div class="day"><span>27</span></div>
+            <div class="day"><span>28</span></div><div class="day day-birthday"><span>29</span></div>
+            <div class="day"><span>30</span></div>
+          </div>
+        </div>
+
+        <div class="oh-banner">
+          <div class="oh-inner">
+            Oh, to be loved!
+            <span class="small">Happy birthday Yelena ♡</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-side">
+        <div class="label-strip">
+          <div class="label">adorable</div>
+          <div class="label">girl</div>
+        </div>
+        <div class="emoji-tag">(☆▽☆)</div>
+        <div class="friend-photo"></div>
+        <div class="name-tag">YELENA</div>
+      </div>
+    </section>
+
+    <section class="scrapbook">
+      <div class="scrap-layer layer-1"></div>
+      <div class="scrap-layer layer-2"></div>
+      <div class="scrap-layer layer-3"></div>
+
+      <div class="scrap-content">
+        <div class="big-portrait">
+          <div class="big-heart"></div>
+          <div class="big-portrait-inner">
+            <h1>Yelena</h1>
+            <h2>the birthday girl</h2>
+            <p>
+              Happy birthday Yelena, you a real one on God. You've always been by my side, and I appreciate you
+              more than you know. You show up in the moments that matter, moments that are rough. You also show up
+              when it's just any other normal day. Whether things are calm or messy, that kind of loyalty isn't something
+              you find in everyone. I hope this year brings you the same warmth, enjoyment, support, and joy you've given
+              me and the people around you. 
+            </p>
+
+            <div class="music-player">
+              <div class="cd-section">
+                <div class="music-title">GPT - STAYC</div>
+                <div class="cd-art"></div>
+              </div>
+              <button class="play-button">
+                <span class="play-icon">▶</span>
+                <span class="progress-track">
+                  <span class="progress-fill"></span>
+                </span>
+                <span class="time-label">0:00</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes-column">
+          <div class="note-card">
+            <div class="note-title">Fun facts</div>
+            <div class="note-body">
+              • Loves eating and K-pop.<br>
+              • Corny and dumb.<br>
+              • Always tryna act tough.<br>
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-title">Things we love</div>
+            <div class="note-body">
+              Your kindness, your chaotic energy, and the way you make me laugh easily. 
+              You're a listener, brave, and very approachable.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-title">Photo corner</div>
+            <div class="note-body">
+              Pics of ur favs 😆
+            </div>
+            <div class="mini-photos">
+              <div class="mini-photo" style="background-image: url('https://i.pinimg.com/736x/fd/79/db/fd79dbd25fe5760d66b6624a3f076ff5.jpg')"></div>
+              <div class="mini-photo" style="background-image: url('https://i.pinimg.com/736x/eb/ac/2a/ebac2ade5485d4feec4b92d815ead53f.jpg')"></div>
+              <div class="mini-photo" style="background-image: url('https://i.pinimg.com/736x/5d/d9/f1/5dd9f189f17ba1f498335489a0846006.jpg')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ball"></div>
+      <div class="music-notes">
+        <span>♪ ♫</span>
+        <span>♬</span>
+      </div>
+
+      <div class="footer-msg">
+        Made with love for Yelena · November 29, 2025
+      </div>
+    </section>
+  </div>
+
+  <audio id="birthday-song" preload="auto" autoplay>
+    <source src="gpt audio.mpeg" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const playButton = document.querySelector('.play-button');
+      const cdArt = document.querySelector('.cd-art');
+      const playIcon = document.querySelector('.play-icon');
+      const progressFill = document.querySelector('.progress-fill');
+      const timeLabel = document.querySelector('.time-label');
+      const audio = document.getElementById('birthday-song');
+      
+      let isPlaying = false;
+
+      function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      }
+
+      function updateProgress() {
+        if (audio.duration) {
+          const progressPercent = (audio.currentTime / audio.duration) * 100;
+          progressFill.style.width = `${progressPercent}%`;
+          timeLabel.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+        }
+      }
+
+      audio.volume = 1.0;
+      audio.play().then(() => {
+        isPlaying = true;
+        cdArt.style.animationPlayState = 'running';
+        playIcon.textContent = '❚❚';
+      }).catch(() => {
+        console.log('Autoplay blocked until user interaction.');
+      });
+
+      audio.addEventListener('loadedmetadata', () => {
+        timeLabel.textContent = `0:00 / ${formatTime(audio.duration)}`;
+      });
+
+      audio.addEventListener('timeupdate', updateProgress);
+
+      audio.addEventListener('ended', () => {
+        isPlaying = false;
+        cdArt.style.animationPlayState = 'paused';
+        playIcon.textContent = '▶';
+        progressFill.style.width = '0%';
+        timeLabel.textContent = `0:00 / ${formatTime(audio.duration)}`;
+        audio.currentTime = 0;
+      });
+
+      playButton.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          audio.play();
+          cdArt.style.animationPlayState = 'running';
+          playIcon.textContent = '❚❚';
+        } else {
+          audio.pause();
+          cdArt.style.animationPlayState = 'paused';
+          playIcon.textContent = '▶';
+        }
+      });
+
+      document.querySelector('.progress-track').addEventListener('click', (e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const percent = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = percent * audio.duration;
+        updateProgress();
+      });
+    });
+  </script>
+</body>
+</html>
